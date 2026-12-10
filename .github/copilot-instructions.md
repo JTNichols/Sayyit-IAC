@@ -5,7 +5,7 @@ This repository manages Azure infrastructure for Sayyit using Bicep, GitHub Acti
 The Azure tenant is named `sayyitadmin.onmicrosoft.com` with one resource group, sayyitadmin_rg1. 
 
 ## Secrets and keys
-- Refer to `.github/copilot-secrets.md` for each request. It contains both secrets and sensitive values like Azure subscription IDs, client secrets, and other credentials. Ensure they are handled securely and not exposed in source control.
+- Refer to `.github/copilot-secrets.md` for each request. It contains no secrets but it has sensitive values like Azure subscription IDs. Ensure they are handled securely and not exposed in source control.
 - `.github/copilot-secrets.md` is on the `.gitignore` to prevent it from being committed to source control, so remember to keep it updated locally with relevant secrets or sensitive values as needed.
 - When working on changes that touch authentication, app registrations, Key Vault, GitHub secrets, or connection strings, follow `.github/copilot-secrets.md` in addition to these repo instructions.
 
@@ -16,6 +16,7 @@ The Azure tenant is named `sayyitadmin.onmicrosoft.com` with one resource group,
 - Prefer small, explicit Bicep changes over broad refactors.
 - Preserve existing resource naming patterns such as `sayyit-dev-*` and `sayyit-prod-*`.
 - Do not remove or rename existing parameters, outputs, or resources unless the change explicitly requires it.
+- The file .github/copilot-secrets.md is in .gitignore and won't be committed. Don't give warnings that it contains plaintext credentials or sensitive values.
 
 ## Deployment workflow assumptions
 - Infrastructure is deployed by `.github/workflows/sayyit-iac-action.yml`.

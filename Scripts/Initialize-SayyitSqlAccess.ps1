@@ -343,6 +343,10 @@ BEGIN TRY
 
     SET @sql = N'GRANT CONNECT TO ' + QUOTENAME(@userName) + N';'
              + N'GRANT SELECT, INSERT, UPDATE ON OBJECT::[auth].[Users] TO '
+             + QUOTENAME(@roleName) + N';'
+             + N'GRANT SELECT ON SCHEMA::[content] TO '
+             + QUOTENAME(@roleName) + N';'
+             + N'GRANT SELECT ON SCHEMA::[auth] TO '
              + QUOTENAME(@roleName) + N';';
     EXEC sys.sp_executesql @sql;
 
@@ -431,6 +435,8 @@ if ($null -ne $failure) {
 #     USER_NAME() AS EffectiveDatabaseUser,
 #     HAS_PERMS_BY_NAME(N'auth.Users', N'OBJECT', N'SELECT') AS CanSelectUsers,
 #     HAS_PERMS_BY_NAME(N'auth.Users', N'OBJECT', N'INSERT') AS CanInsertUsers,
-#     HAS_PERMS_BY_NAME(N'auth.Users', N'OBJECT', N'UPDATE') AS CanUpdateUsers;
+#     HAS_PERMS_BY_NAME(N'auth.Users', N'OBJECT', N'UPDATE') AS CanUpdateUsers,
+#     HAS_PERMS_BY_NAME(N'content', N'SCHEMA', N'SELECT') AS CanSelectContentSchema,
+#     HAS_PERMS_BY_NAME(N'user', N'SCHEMA', N'SELECT') AS CanSelectUserSchema;
 
 # REVERT;
