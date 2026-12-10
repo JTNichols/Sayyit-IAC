@@ -346,7 +346,7 @@ BEGIN TRY
              + QUOTENAME(@roleName) + N';'
              + N'GRANT SELECT ON SCHEMA::[content] TO '
              + QUOTENAME(@roleName) + N';'
-             + N'GRANT SELECT ON SCHEMA::[user] TO '
+             + N'GRANT SELECT ON SCHEMA::[auth] TO '
              + QUOTENAME(@roleName) + N';';
     EXEC sys.sp_executesql @sql;
 

@@ -16,6 +16,7 @@ The Azure tenant is named `sayyitadmin.onmicrosoft.com` with one resource group,
 - Prefer small, explicit Bicep changes over broad refactors.
 - Preserve existing resource naming patterns such as `sayyit-dev-*` and `sayyit-prod-*`.
 - Do not remove or rename existing parameters, outputs, or resources unless the change explicitly requires it.
+- The file .github/copilot-secrets.md is in .gitignore and won't be committed. Don't give warnings that it contains plaintext credentials or sensitive values.
 
 ## Deployment workflow assumptions
 - Infrastructure is deployed by `.github/workflows/sayyit-iac-action.yml`.
