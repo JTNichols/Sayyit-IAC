@@ -344,7 +344,7 @@ BEGIN TRY
     SET @sql = N'GRANT CONNECT TO ' + QUOTENAME(@userName) + N';'
              + N'GRANT SELECT, INSERT, UPDATE ON OBJECT::[auth].[Users] TO '
              + QUOTENAME(@roleName) + N';'
-             + N'GRANT SELECT ON SCHEMA::[content] TO '
+             + N'GRANT SELECT, INSERT ON SCHEMA::[content] TO '
              + QUOTENAME(@roleName) + N';'
              + N'GRANT SELECT ON SCHEMA::[auth] TO '
              + QUOTENAME(@roleName) + N';';
@@ -437,6 +437,7 @@ if ($null -ne $failure) {
 #     HAS_PERMS_BY_NAME(N'auth.Users', N'OBJECT', N'INSERT') AS CanInsertUsers,
 #     HAS_PERMS_BY_NAME(N'auth.Users', N'OBJECT', N'UPDATE') AS CanUpdateUsers,
 #     HAS_PERMS_BY_NAME(N'content', N'SCHEMA', N'SELECT') AS CanSelectContentSchema,
+#     HAS_PERMS_BY_NAME(N'content', N'SCHEMA', N'INSERT') AS CanInsertContentSchema,
 #     HAS_PERMS_BY_NAME(N'user', N'SCHEMA', N'SELECT') AS CanSelectUserSchema;
 
 # REVERT;
