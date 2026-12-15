@@ -342,11 +342,9 @@ BEGIN TRY
     END;
 
     SET @sql = N'GRANT CONNECT TO ' + QUOTENAME(@userName) + N';'
-             + N'GRANT SELECT, INSERT, UPDATE ON OBJECT::[auth].[Users] TO '
+             + N'GRANT SELECT, INSERT, UPDATE ON SCHEMA::[content] TO '
              + QUOTENAME(@roleName) + N';'
-             + N'GRANT SELECT, INSERT ON SCHEMA::[content] TO '
-             + QUOTENAME(@roleName) + N';'
-             + N'GRANT SELECT ON SCHEMA::[auth] TO '
+             + N'GRANT SELECT, INSERT, UPDATE ON SCHEMA::[auth] TO '
              + QUOTENAME(@roleName) + N';';
     EXEC sys.sp_executesql @sql;
 
